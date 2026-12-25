@@ -1,0 +1,20 @@
+<app-header>
+  <div class="mx-auto max-w-3xl pt-10 pb-12 sm:pt-16 sm:pb-16">
+    <h1 class="text-5xl leading-[1.02] font-bold tracking-tight text-balance sm:text-7xl">{{ post().title }}</h1>
+    <p class="mt-6">
+      <time [attr.datetime]="post().date">{{ formatDate(post().date) }},</time>
+      {{ post().minutes }} min read
+    </p>
+  </div>
+</app-header>
+<main class="mx-auto w-full max-w-6xl px-5 pt-12 pb-24 sm:px-8">
+  <div class="mx-auto max-w-3xl">
+    <!-- The HTML comes from the Markdown files in this project, not from visitors. -->
+    <article class="prose" [innerHTML]="post().html"></article>
+    @if (next() !== post()) {
+      <p class="mt-20 border-t-[6px] border-line pt-6 text-2xl font-bold sm:text-3xl">
+        <a [routerLink]="`/writing/${next().slug}/`" class="hover:underline">Read next: {{ next().title }}</a>
+      </p>
+    }
+  </div>
+</main>

@@ -1,0 +1,18 @@
+<div class="mx-auto max-w-6xl px-5 sm:px-8">
+  <div class="relative py-16 pl-12 sm:py-24 sm:pl-20">
+    <span
+      aria-hidden="true"
+      class="absolute top-0 left-[11px] w-1.5"
+      [class]="line() + (last() ? ' h-20 sm:h-28' : ' bottom-0')"
+    ></span>
+    <span
+      aria-hidden="true"
+      class="absolute top-[4.6rem] left-0 h-7 w-7 rounded-full border-[6px] sm:top-[6.75rem]"
+      [class]="ring()"
+    ></span>
+    <h2 [id]="`${id()}-title`" class="text-4xl leading-tight font-bold tracking-tight sm:text-5xl">
+      {{ heading() }}
+    </h2>
+    <ng-content />
+  </div>
+</div>

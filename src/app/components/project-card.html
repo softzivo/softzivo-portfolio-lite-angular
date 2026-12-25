@@ -1,0 +1,25 @@
+<article class="group relative">
+  <img
+    [src]="project().image"
+    [alt]="project().imageAlt"
+    width="1200"
+    height="750"
+    class="h-auto w-full rounded-2xl"
+    loading="lazy"
+  />
+  <div class="mt-4 flex items-baseline justify-between gap-4">
+    @if (level() === 'h2') {
+      <h2 class="text-2xl leading-tight font-bold tracking-tight"><ng-container [ngTemplateOutlet]="link" /></h2>
+    } @else {
+      <h3 class="text-2xl leading-tight font-bold tracking-tight"><ng-container [ngTemplateOutlet]="link" /></h3>
+    }
+    <p class="text-muted">{{ project().year }}</p>
+  </div>
+  <p class="mt-2">{{ project().summary }}</p>
+  <p class="mt-2 text-muted">{{ project().tools.join(', ') }}</p>
+</article>
+<ng-template #link>
+  <a [routerLink]="`/work/${project().slug}/`" class="group-hover:underline after:absolute after:inset-0">
+    {{ project().title }}
+  </a>
+</ng-template>
